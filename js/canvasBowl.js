@@ -120,6 +120,10 @@ export class MixingBowlCanvas {
     this.canvas.addEventListener('pointercancel', endDrag);
 
     window.addEventListener('resize', () => this.resize());
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => this.resize());
+      ro.observe(this.canvas);
+    }
   }
 
   _isInsideBowl(x, y) {
@@ -131,7 +135,9 @@ export class MixingBowlCanvas {
 
   resize() {
     const rect = this.canvas.getBoundingClientRect();
-    const size = Math.max(200, Math.min(rect.width || 300, rect.height || 300));
+    const measured = Math.min(rect.width || 0, rect.height || 0);
+    if (measured <= 0) return;
+    const size = Math.max(110, measured);
     this.size = size;
     this.dpr = window.devicePixelRatio || 1;
     this.canvas.width = Math.round(size * this.dpr);
@@ -492,13 +498,14 @@ export class MixingBowlCanvas {
         ctx.stroke();
         ctx.setLineDash([]);
 
+        const compact = this.size < 180;
         ctx.fillStyle = this.theme === 'dark' ? '#E5E7EB' : '#3F3D39';
-        ctx.font = '600 13px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.font = `600 ${compact ? 10.5 : 13}px "Plus Jakarta Sans", -apple-system, sans-serif`;
         ctx.textAlign = 'center';
-        ctx.fillText('Master Eye Active', cx, cy - 4);
+        ctx.fillText('Master Eye', cx, cy - (compact ? 3 : 4));
         ctx.fillStyle = this.theme === 'dark' ? '#9CA3AF' : '#716D65';
-        ctx.font = '500 11px "Plus Jakarta Sans", -apple-system, sans-serif';
-        ctx.fillText('Mix hidden until Lock In', cx, cy + 15);
+        ctx.font = `500 ${compact ? 9 : 11}px "Plus Jakarta Sans", -apple-system, sans-serif`;
+        ctx.fillText('Hidden until Lock In', cx, cy + (compact ? 11 : 15));
         ctx.restore();
       }
 
@@ -532,13 +539,14 @@ export class MixingBowlCanvas {
       }
     } else {
       // Empty bowl calm prompt
+      const compact = this.size < 180;
       ctx.save();
       ctx.fillStyle = this.theme === 'dark' ? 'rgba(255,255,255,0.28)' : 'rgba(60,56,48,0.34)';
-      ctx.font = '500 13px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.font = `500 ${compact ? 10.5 : 13}px "Plus Jakarta Sans", -apple-system, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('Tap pigments below', cx, cy - 5);
-      ctx.font = '400 11.5px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText('to pour into the dish', cx, cy + 14);
+      ctx.fillText('Tap pigments', cx, cy - (compact ? 4 : 5));
+      ctx.font = `400 ${compact ? 9.5 : 11.5}px "Plus Jakarta Sans", -apple-system, sans-serif`;
+      ctx.fillText('to pour paint', cx, cy + (compact ? 10 : 14));
       ctx.restore();
     }
 

@@ -1632,22 +1632,129 @@ body.cb-symbols .pigment-symbol {
 /* ==================== RESPONSIVE MOBILE (390px+) ==================== */
 @media (max-width: 860px) {
   .studio-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .stage-left,
+  .stage-right {
+    display: contents;
+  }
+
+  #targetCard {
+    grid-column: 1;
+    order: 1;
+    padding: 8px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #bowlPanel {
+    grid-column: 2;
+    order: 2;
+    padding: 8px;
+    border-radius: 16px;
+    justify-content: center;
+  }
+
+  #revealCard {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  #pigmentsGrid {
+    grid-column: 1 / -1;
+    order: 4;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .controls-bar {
+    grid-column: 1 / -1;
+    order: 5;
+    gap: 6px;
+  }
+
+  #ratioCard {
+    grid-column: 1 / -1;
+    order: 6;
+    padding: 8px 10px;
   }
 
   .swatch-stage {
-    height: 150px;
+    height: 122px;
+    border-radius: 10px;
+  }
+
+  .swatch-tag {
+    font-size: 0.58rem;
+    padding: 2px 6px;
+    top: 6px;
+  }
+
+  .swatch-tag-left { left: 6px; }
+  .swatch-tag-right { right: 6px; }
+
+  .target-meta {
+    padding: 8px 2px 0;
+  }
+
+  .target-title-row {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .target-name {
+    font-size: 0.96rem;
+  }
+
+  .target-sub {
+    font-size: 0.68rem;
+    margin-top: 1px;
+  }
+
+  .hex-readout {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    align-self: flex-start;
+  }
+
+  .assist-meters {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-top: 6px;
+    padding-top: 6px;
   }
 
   .bowl-wrap,
   .bowl-canvas {
-    width: 224px;
-    height: 224px;
+    width: 146px;
+    height: 146px;
   }
 
-  .pigments-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .bowl-caption {
+    font-size: 0.68rem;
+    text-align: center;
+    line-height: 1.25;
+    margin-top: 4px;
+  }
+
+  .pigment-btn {
+    padding: 6px 3px 5px;
+    border-radius: 11px;
+  }
+
+  .pigment-well {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 3px;
+  }
+
+  .pigment-name {
+    font-size: 0.74rem;
   }
 
   .pigment-artist,
@@ -1668,14 +1775,15 @@ body.cb-symbols .pigment-symbol {
 
 @media (max-width: 680px) {
   .app-header {
+    position: static;
     height: auto;
-    padding: 8px 0;
+    padding: 7px 0;
   }
 
   .header-inner {
-    padding: 0 12px;
+    padding: 0 10px;
     flex-wrap: wrap;
-    row-gap: 8px;
+    row-gap: 6px;
   }
 
   .brand-btn {
@@ -1696,8 +1804,8 @@ body.cb-symbols .pigment-symbol {
   .nav-pill {
     flex: 1;
     text-align: center;
-    padding: 6px 10px;
-    font-size: 0.8rem;
+    padding: 5px 10px;
+    font-size: 0.78rem;
   }
 
   .brand-title {
@@ -1705,16 +1813,22 @@ body.cb-symbols .pigment-symbol {
   }
 
   .icon-btn {
-    width: 32px;
-    height: 32px;
+    width: 31px;
+    height: 31px;
   }
 
   .app-main {
-    padding: 10px 10px 24px;
+    padding: 8px 10px 20px;
   }
 
   .context-bar {
-    padding: 8px 10px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+
+  .context-theme {
+    font-size: 0.96rem;
   }
 
   .tool-row {
@@ -1723,11 +1837,28 @@ body.cb-symbols .pigment-symbol {
   }
 
   .tool-btn {
-    padding: 8px 3px;
-    font-size: 0.73rem;
+    padding: 7px 3px;
+    font-size: 0.72rem;
+  }
+
+  .btn {
+    padding: 9px 12px;
+    font-size: 0.85rem;
   }
 
   .recipe-compare {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .bowl-wrap,
+  .bowl-canvas {
+    width: 132px;
+    height: 132px;
+  }
+
+  .swatch-stage {
+    height: 112px;
   }
 }
